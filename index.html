@@ -426,7 +426,8 @@ footer{background:var(--text);padding:64px 52px 32px;}
         <div class="upcoming-list">
           <!-- ==UPCOMING_START== -->
           <div class="upcoming-label">Upcoming Events</div>
-          <div class="upcoming-item" style="background:rgba(224,92,42,.1);border-color:#e05c2a;"><div><div class="upcoming-num" style="color:#e05c2a;">Oct<br>1–31</div></div><div><div class="upcoming-title">Fall Food Drive</div><div class="upcoming-detail">October 1–31, 2026</div></div></div>
+          <p class="upcoming-detail">Check back for upcoming events.</p>
+          <!-- ==UPCOMING_END== -->
         </div>
       </div>
 
@@ -732,10 +733,7 @@ footer{background:var(--text);padding:64px 52px 32px;}
   var _now = new Date(); var cY = _now.getFullYear(), cM = _now.getMonth();
   // Event definitions
   /* ==EVENTS_START== */
-  var EVENTS = [
-    { type:'food-drive', label:'Fall Food Drive', color:'#e05c2a', bg:'rgba(224,92,42,.13)',
-      start: new Date(2026,9,1), end: new Date(2026,9,31) }
-  ];
+  var EVENTS = [];
   /* ==EVENTS_END== */
 
   function getDayEvents(year, month, day) {
@@ -1652,13 +1650,13 @@ var recState = {cat: null};
 
     // Build EVENTS JS
     function jd(str){ var p=str.split('-'); return 'new Date('+p[0]+','+(parseInt(p[1])-1)+','+p[2]+')'; }
-    var evJS='  var EVENTS = [\n';
-    evJS+='    { type:\'food-drive\', label:\'Food Drive\', detail:\''+fdLoc.replace(/\\/g,'\\\\').replace(/'/g,'\\\'')+ '\', color:\'#e05c2a\', bg:\'rgba(224,92,42,.13)\', start: '+(fdStart?jd(fdStart):'new Date(2026,5,15)')+', end: '+(fdEnd?jd(fdEnd):'new Date(2026,6,31)')+' }';
-    if(k1){ var p=k1.split('-'); evJS+=',\n    { type:\'5k\', label:\'5K Run\', color:\'var(--blue-dk)\', bg:\'rgba(82,138,188,.13)\', start: '+jd(k1)+', end: '+jd(k1)+' }'; }
-    else   { evJS+=',\n    { type:\'5k\', label:\'5K Run \xb7 Date TBD\', color:\'var(--blue-dk)\', bg:\'rgba(82,138,188,.13)\', month: 8 }'; }
-    if(k2){ evJS+=',\n    { type:\'5k\', label:\'5K Run\', color:\'var(--blue-dk)\', bg:\'rgba(82,138,188,.13)\', start: '+jd(k2)+', end: '+jd(k2)+' }'; }
-    else   { evJS+=',\n    { type:\'5k\', label:\'5K Run \xb7 Date TBD\', color:\'var(--blue-dk)\', bg:\'rgba(82,138,188,.13)\', month: 9 }'; }
-    evJS+='\n  ]';
+    var eventDefinitions=[];
+    if(fdStart && fdEnd){ eventDefinitions.push('    { type:\'food-drive\', label:\'Food Drive\', detail:\''+fdLoc.replace(/\\/g,'\\\\').replace(/'/g,'\\\'')+ '\', color:\'#e05c2a\', bg:\'rgba(224,92,42,.13)\', start: '+jd(fdStart)+', end: '+jd(fdEnd)+' }'); }
+    if(k1){ eventDefinitions.push('    { type:\'5k\', label:\'5K Run\', color:\'var(--blue-dk)\', bg:\'rgba(82,138,188,.13)\', start: '+jd(k1)+', end: '+jd(k1)+' }'); }
+    else   { eventDefinitions.push('    { type:\'5k\', label:\'5K Run \xb7 Date TBD\', color:\'var(--blue-dk)\', bg:\'rgba(82,138,188,.13)\', month: 8 }'); }
+    if(k2){ eventDefinitions.push('    { type:\'5k\', label:\'5K Run\', color:\'var(--blue-dk)\', bg:\'rgba(82,138,188,.13)\', start: '+jd(k2)+', end: '+jd(k2)+' }'); }
+    else   { eventDefinitions.push('    { type:\'5k\', label:\'5K Run \xb7 Date TBD\', color:\'var(--blue-dk)\', bg:\'rgba(82,138,188,.13)\', month: 9 }'); }
+    var evJS='  var EVENTS = [\n'+eventDefinitions.join(',\n')+'\n  ]';
 
     fetch(location.href)
       .then(function(r){ return r.text(); })
